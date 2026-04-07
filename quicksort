@@ -1,0 +1,10 @@
+x = list(map(int,input("Enter a list of numbers: ").split()))
+def quicksort(x):
+    if len(x) <= 1:
+        return x
+    pivot = x[len(x) // 2]
+    left = [i for i in x if i < pivot]
+    middle = [i for i in x if i == pivot]
+    right = [i for i in x if i > pivot]
+    return quicksort(left) + middle + quicksort(right)
+print(*quicksort(x))
